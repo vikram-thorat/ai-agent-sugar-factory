@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <title>{% block title %}Krushna Portal{% endblock %}</title>
+
+  <!-- Tailwind CDN 
+  <script src="https://cdn.tailwindcss.com"></script> -->
+
+  <!-- Global Style -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="page-bg">
+
+  <!-- Main Card Wrapper -->
+  <div class="page-card">
+    <!-- Header -->
+    <div class="card-header">
+      <img src="{% static 'images/Logo.PNG' %}" alt="Logo" class="logo">
+      <div class="card-title">य. मो. कृष्णा सहकारी साखर कारखाना</div>
+      <div class="card-sub">कृपया आपली लॉगिन पद्धत निवडा</div>
+    </div>
+
+    <!-- Page-specific content -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <p class="text-xs text-gray-500 mt-4">कृष्णा एआय एजंट © 2025</p>
+    </div>
+  </div>
+
+  <!-- Global Script -->
+  <script>
+    // ✅ Only one section open at a time globally
+    document.addEventListener("DOMContentLoaded", () => {
+      const allDetails = document.querySelectorAll("details");
+      allDetails.forEach(d => {
+        d.addEventListener("toggle", () => {
+          if (d.open) {
+            allDetails.forEach(other => {
+              if (other !== d) other.open = false;
+            });
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

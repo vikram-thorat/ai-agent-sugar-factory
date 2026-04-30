@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <title>Krushna</title>
+  <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+  <style>
+    .details-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .details-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    .details-card summary:hover {
+      color: #1e40af;
+    }
+    .login-btn {
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .login-btn:hover {
+      transform: scale(1.02);
+      filter: brightness(110%);
+    }
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+  </style>
+</head>
+
+<body class="bg-[url('/static/images/background.webp')] bg-no-repeat bg-cover bg-center min-h-screen flex justify-center items-start sm:items-center pt-16 sm:pt-72 px-4">
+
+  <div class="bg-white bg-opacity-80 rounded-xl p-6 shadow-lg max-w-md w-full mx-auto sm:translate-x-10">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <img src="/static/images/Logo.PNG" alt="Factory Logo" class="mx-auto h-16">
+      <h2 class="text-xl font-bold text-gray-800 mt-2 sm:text-2xl">य. मो. कृष्णा सहकारी साखर कारखाना</h2>
+      <p class="text-gray-600 text-sm">कृपया आपली लॉगिन पद्धत निवडा</p>
+    </div>
+
+    <!-- शेतकरी लॉगिन -->
+    <details class="details-card bg-indigo-50 border border-indigo-200 rounded-lg p-4 mb-3">
+      <summary class="cursor-pointer font-semibold text-indigo-800 flex items-center gap-3 text-lg">
+        <span>🌾</span> शेतकरी लॉगिन
+      </summary>
+      <form method="post" action="{% url 'farmer_login' %}" class="space-y-2 mt-3">
+        {% csrf_token %}
+        <input type="text" name="farmer_code" placeholder="शेतकरी कोड" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-gray-700 focus:border-blue-500">
+        <input type="text" name="mobile_number" placeholder="मोबाईल नंबर" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-gray-700 focus:border-blue-500">
+        <button type="submit" class="login-btn w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700">लॉगिन</button>
+      </form>
+    </details>
+
+    <!-- वाहतूकदार लॉगिन -->
+    <details class="details-card bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-3">
+      <summary class="cursor-pointer font-semibold text-yellow-800 flex items-center gap-3 text-lg">
+        <span>🚛</span> वाहतूकदार लॉगिन
+      </summary>
+      <form method="post" action="{% url 'transporter_login' %}" class="space-y-2 mt-2">
+        {% csrf_token %}
+        <input type="text" name="transporter_code" placeholder="कोड" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-gray-700 focus:border-blue-500">
+        <input type="text" name="mobile_number" placeholder="मोबाईल नंबर" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-gray-700 focus:border-blue-500">
+        <button type="submit" class="login-btn w-full bg-yellow-600 text-white py-2 rounded-lg font-medium hover:bg-yellow-700">लॉगिन</button>
+      </form>
+    </details>
+
+    <!-- कर्मचारी लॉगिन -->
+    <details class="details-card bg-gray-100 border border-gray-300 rounded-lg p-4 mb-3">
+      <summary class="cursor-pointer font-semibold text-gray-800 flex items-center gap-3 text-lg">
+        <span>👨‍💼</span> कर्मचारी लॉगिन
+      </summary>
+      <form method="post" action="{% url 'employee_login' %}" class="space-y-2 mt-2"> 
+        {% csrf_token %}
+        <input type="text" name="employee_code" placeholder="कर्मचारी कोड" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-gray-700 focus:border-blue-500">
+        <input type="text" name="mobile_number" placeholder="मोबाईल नंबर" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-gray-700 focus:border-blue-500">
+        <button type="submit" class="login-btn w-full bg-gray-700 text-white py-2 rounded-lg font-medium hover:bg-gray-800">लॉगिन</button>
+      </form>
+    </details>
+
+    <!-- Footer -->
+    <div class="text-center text-sm text-gray-500 mt-4">
+      <p>कृष्णा एआय एजंट © 2025</p>
+    </div>
+
+  </div>
+</body>
+</html>

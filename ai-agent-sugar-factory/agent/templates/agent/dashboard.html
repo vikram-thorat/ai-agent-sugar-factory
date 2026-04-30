@@ -1,0 +1,153 @@
+
+<!-- templates/agent/dashboard.html -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <title>शेतकरी डॅशबोर्ड - कृष्णा एआय एजंट</title>
+   <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+  <script src="/static/agent/js/dashboard.js"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4"
+      style="background: url('/static/images/pattern-randomized.svg') no-repeat center center fixed; 
+             background-size: cover;">
+  <div class="bg-white bg-opacity-90 shadow-2xl rounded-2xl p-8 max-w-3xl w-full space-y-8">
+
+
+
+  <!-- Header -->
+  <div class="text-center space-y-2">
+    <h1 class="text-3xl font-bold text-green-700">नमस्कार, {{ full_name }} 🙏</h1>
+    <p class="text-gray-600">आपला शेतकरी कोड: <span class="font-semibold">{{ farmer_code }}</span></p>
+  </div>
+
+  <div class="flex flex-col md:flex-row items-start md:space-x-8 mt-6">
+    <div class="flex-shrink-0">
+      {% if photo_base64 %}
+        <img src="{{ photo_base64 }}" alt="शेतकरी फोटो"
+             class="rounded-xl w-50 h-56 object-contain border-4 border-green-600 shadow-lg bg-white">
+      {% else %}
+        <div class="text-sm text-gray-500 mt-4">📷 फोटो उपलब्ध नाही</div>
+      {% endif %}
+    </div>
+    
+    <div class="mt-4 md:mt-0 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+      <div class="relative bg-red-100 border-l-8 border-red-500 pl-6 pr-10 py-3 rounded-lg shadow-md">
+        <strong>सभासद कोड:</strong> {{ old_code }}
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-0 h-0 border-t-[18px] border-b-[18px] border-l-[20px] border-t-transparent border-b-transparent border-l-red-500"></div>
+      </div>
+      <div class="relative bg-yellow-100 border-l-8 border-yellow-500 pl-6 pr-10 py-3 rounded-lg shadow-md">
+        <strong>गाव:</strong> {{ village }}
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-0 h-0 border-t-[18px] border-b-[18px] border-l-[20px] border-t-transparent border-b-transparent border-l-yellow-500"></div>
+      </div>
+      <div class="relative bg-blue-100 border-l-8 border-blue-500 pl-6 pr-10 py-3 rounded-lg shadow-md">
+        <strong>शेअर्स रजि. नं.:</strong> {{ share_reg }}
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-0 h-0 border-t-[18px] border-b-[18px] border-l-[20px] border-t-transparent border-b-transparent border-l-blue-500"></div>
+      </div>
+      <div class="relative bg-green-100 border-l-8 border-green-500 pl-6 pr-10 py-3 rounded-lg shadow-md">
+        <strong>शेअर्स संख्या:</strong> {{ total_shares }}
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-0 h-0 border-t-[18px] border-b-[18px] border-l-[20px] border-t-transparent border-b-transparent border-l-green-500"></div>
+      </div>
+      <div class="relative bg-purple-100 border-l-8 border-purple-500 pl-6 pr-10 py-3 rounded-lg shadow-md">
+        <strong>शेअर्स रक्कम:</strong> ₹{{ share_paid }}
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-0 h-0 border-t-[18px] border-b-[18px] border-l-[20px] border-t-transparent border-b-transparent border-l-purple-500"></div>
+      </div>
+      <div class="relative bg-pink-100 border-l-8 border-pink-500 pl-6 pr-10 py-3 rounded-lg shadow-md">
+        <strong>मिटिंग तारीख:</strong> {{ bmr_date }}
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-0 h-0 border-t-[18px] border-b-[18px] border-l-[20px] border-t-transparent border-b-transparent border-l-pink-500"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-b-2 border-gray-300"></div>
+  
+    {% if closing_reason_msg %}
+    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded shadow-md">
+      ⚠️ <strong>खाते बंद कारण:</strong> {{ closing_reason_msg }}
+    </div>
+    {% endif %}
+
+
+  <form id="askForm" class="space-y-4">
+    {% csrf_token %}
+    <label for="query" class="block text-lg font-medium text-gray-700">तुमचा प्रश्न विचारा:</label>
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+    <input type="text" id="query" name="query" placeholder="उदा. माझी साखर किती आहे?"
+      class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-400 focus:outline-none" required>
+    <button type="submit"
+      class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition duration-200">
+      विचारा
+    </button>
+  </form>
+
+  <!-- 🔹 (NEW) Logout Button नेहमी दिसेल — form खाली ठेवले -->
+  <div class="mt-4 text-center" id="logoutMain">
+    <a href="{% url 'logout' %}" 
+      class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg shadow">
+      ⛔ Logout
+    </a>
+  </div>
+
+  <div id="responseSection" class="space-y-6 mt-6"></div>
+
+  <!-- ✅ Response आल्यानंतर दिसणारं group -->
+  <div id="backBtn" class="hidden mt-6 text-center flex justify-center space-x-4">
+    <!-- Home Button -->
+    <a href="{% url 'dashboard' %}" 
+      class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+      ⬅️ Home
+    </a>
+    <!-- Logout Top -->
+    <a id="logoutTop" href="{% url 'logout' %}" 
+      class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+      ⛔ Logout
+    </a>
+  </div>
+
+
+
+<script>
+      function toggleAccordion(id) {
+
+          const content = document.getElementById(id);
+          const icon = document.getElementById("icon-" + id);
+
+          if (!content) return;
+
+          const isHidden = content.classList.contains("hidden");
+
+          document.querySelectorAll("#accordion div[id^='compost-']")
+              .forEach(div => div.classList.add("hidden"));
+
+          document.querySelectorAll("#accordion svg")
+              .forEach(svg => svg.classList.remove("rotate-180"));
+
+          if (isHidden) {
+              content.classList.remove("hidden");
+              if (icon) icon.classList.add("rotate-180");
+          }
+      }
+</script>
+
+
+
+
+<!-- 📸 Modal Structure with Close Button -->
+<div id="imageModal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+  <div class="relative">
+    <button id="closeModal"
+            class="absolute top-2 right-2 bg-white text-black font-bold rounded-full w-8 h-8 shadow hover:bg-red-600 hover:text-white transition">
+      &times;
+    </button>
+    <img id="modalImage" src=""
+         class="max-w-[90vw] max-h-[90vh] rounded-xl border-4 border-white shadow-2xl">
+  </div>
+</div>
+
+
+</body>
+</html>

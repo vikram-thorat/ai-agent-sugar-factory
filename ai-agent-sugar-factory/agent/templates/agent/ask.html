@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>AI Agent - प्रश्न विचार</title>
+   <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+</head>
+<body class="bg-gray-100 font-sans antialiased">
+
+    <div class="max-w-2xl mx-auto p-6">
+        <!-- Heading Section -->
+        <h2 class="text-3xl font-semibold text-gray-800 text-center mb-6">तुमचा प्रश्न विचारा</h2>
+
+        <!-- Form Section -->
+        <form id="askForm" method="POST" class="flex items-center space-x-4">
+            {% csrf_token %}
+            <input type="text" name="query" id="query" placeholder="आपला प्रश्न इथे टाका"
+                class="w-full p-4 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500" required>
+            <button type="submit" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition duration-200">विचारा</button>
+        </form>
+
+        <!-- Response Section -->
+        <div id="responseText" class="mt-8 space-y-4">
+            <!-- Dynamic response content will be displayed here -->
+        </div>
+
+                <!-- 🔥 Navigation Buttons -->
+                <div class="mt-10 flex justify-center space-x-4">
+                    <a href="{% url 'ask' %}" class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition duration-200">
+                        🏠 Home
+                    </a>
+                    <a href="{% url 'dashboard' %}" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-200">
+                        📊 Dashboard
+                    </a>
+                </div>
+    </div>
+
+    <script>
+        document.getElementById("askForm").onsubmit = function(e) {
+    e.preventDefault();
+
+    const form = document.getElementById("askForm");
+    const formData = new FormData(form);
+
+    fetch("{% url 'ask' %}", {
+        method: "POST",
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        const responseBox = document.getElementById("responseText");
+        const responseMessage = data.response.trim();
+
+        if (responseMessage.includes("\n")) {
+            const lines = responseMessage.split("\n");
+            responseBox.innerHTML = `
+                <div class="mt-4 space-y-4">
+                    ${lines.map(line => {
+                        const parts = line.split(" ");
+                        const code = parts[0];
+                        const number = parts[1];
+                        const date = parts.slice(2).join(" ");
+                        return `
+                            <div class="bg-white shadow-md rounded-xl p-4 text-gray-800 border border-gray-200">
+                                <div class="flex flex-col space-y-2">
+                                    <div><strong>Code:</strong> ${code}</div>
+                                    <div><strong>Number:</strong> ${number}</div>
+                                    <div><strong>Date:</strong> ${date}</div>
+                                </div>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            `;
+        } else {
+            responseBox.innerHTML = `
+                <div class="bg-red-100 text-red-700 p-4 rounded-lg border border-red-300">
+                    <strong>उत्तर:</strong> ${responseMessage}
+                </div>
+            `;
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+    });
+}
+
+    </script>
+    
+
+</body>
+</html>

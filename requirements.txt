@@ -1,0 +1,29 @@
+# --- Django + DRF + JWT ---
+Django==3.2.25
+djangorestframework==3.14.0
+djangorestframework-simplejwt==5.3.1
+python-dotenv==1.0.1
+requests==2.31.0
+pyjwt==2.6.0
+gunicorn==20.1.0
+
+# --- Oracle DB connector ---
+cx_Oracle==8.3.0
+
+# --- HuggingFace + ML stack ---
+transformers==4.41.2
+torch==2.3.1+cpu
+--extra-index-url https://download.pytorch.org/whl/cpu
+sentencepiece==0.2.0
+safetensors==0.4.3
+
+# --- Extra (optional but safe) ---
+protobuf==5.27.2
+numpy==1.26.4
+
+# for images
+Pillow==10.4.0
+
+#firebase
+firebase-admin==7.10.0
+
