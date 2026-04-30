@@ -41,7 +41,10 @@ It helps farmers, employees, and transporters access real-time information using
 
 ## 📸 Screenshots
 
-(In Screenshot folder)
+![Dashboard](screenshots/dashboard.jpg)
+![Login](screenshots/Login.jpg)
+![Tonnage](screenshots/Tonnage.jpg)
+![Sugar](screenshots/Sugar.jpg)
 
 ---
 
